@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lash Atelier | Wimpernverlängerung, Lash & Brow Lifting</title>
+    
+    <!-- Google Fonts: Cormorant Garamond (Serif) & Inter (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF7F2',
+                        sand: '#F0EAE1',
+                        taupe: '#A89B8C',
+                        'taupe-dark': '#7D6F60',
+                        charcoal: '#2C2825',
+                        'charcoal-light': '#4A443F',
+                        nude: '#D8C8B8',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Sanfte Übergänge & feine Scrollbar */
+        body {
+            background-color: #FAF7F2;
+            color: #2C2825;
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.7s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Glassmorphism für die sticky Navbar */
+        .nav-scrolled {
+            background-color: rgba(250, 247, 242, 0.92);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px -6px rgba(44, 40, 37, 0.08);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-nude selection:text-charcoal">
+
+    <!-- ==================== 1. NAVIGATION (STICKY) ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-cream/80 backdrop-blur-md border-b border-nude/40">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <span class="font-serif text-2xl sm:text-3xl font-medium tracking-wider text-charcoal group-hover:text-taupe-dark transition-colors">
+                        Lash Atelier
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm tracking-wide text-charcoal-light">
+                    <a href="#leistungen" class="hover:text-charcoal transition-colors">Leistungen</a>
+                    <a href="#preise" class="hover:text-charcoal transition-colors">Preise</a>
+                    <a href="#galerie" class="hover:text-charcoal transition-colors">Galerie</a>
+                    <a href="#ueber-uns" class="hover:text-charcoal transition-colors">Über uns</a>
+                    <a href="#kontakt" class="hover:text-charcoal transition-colors">Kontakt</a>
+                    <button onclick="openBookingModal()" class="bg-charcoal text-cream px-5 py-2.5 rounded-full text-sm font-medium hover:bg-taupe-dark transition-all duration-300 shadow-sm hover:shadow-md">
+                        Termin buchen
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Menü öffnen" class="md:hidden p-2 rounded-lg text-charcoal hover:bg-sand transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-nude/50 px-5 pt-2 pb-6 space-y-3 shadow-lg">
+            <a href="#leistungen" class="block py-2 text-charcoal-light hover:text-charcoal border-b border-sand" onclick="closeMobileMenu()">Leistungen</a>
+            <a href="#preise" class="block py-2 text-charcoal-light hover:text-charcoal border-b border-sand" onclick="closeMobileMenu()">Preise</a>
+            <a href="#galerie" class="block py-2 text-charcoal-light hover:text-charcoal border-b border-sand" onclick="closeMobileMenu()">Galerie</a>
+            <a href="#ueber-uns" class="block py-2 text-charcoal-light hover:text-charcoal border-b border-sand" onclick="closeMobileMenu()">Über uns</a>
+            <a href="#kontakt" class="block py-2 text-charcoal-light hover:text-charcoal border-b border-sand" onclick="closeMobileMenu()">Kontakt</a>
+            <button onclick="closeMobileMenu(); openBookingModal();" class="w-full mt-3 bg-charcoal text-cream px-5 py-3 rounded-full text-sm font-medium hover:bg-taupe-dark transition-colors">
+                Termin buchen
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO-SEKTION ==================== -->
+    <section class="relative min-h-[92vh] flex items-center pt-20 overflow-hidden">
+        <!-- Hintergrundbild mit sanftem Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?auto=format&fit=crop&w=1920&q=85" 
+                onerror="this.src='https://placehold.co/1920x1080/E8DFD5/4A443F?text=Lash+Atelier'"
+                alt="Natürliche Schönheit und gepflegte Wimpern im Lash Atelier" 
+                class="w-full h-full object-cover object-center"
+            >
+            <div class="absolute inset-0 bg-gradient-to-r from-cream/95 via-cream/80 to-cream/30 sm:to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 w-full">
+            <div class="max-w-2xl fade-in-up">
+                <p class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-taupe-dark font-medium mb-5">
+                    <span class="w-8 h-[1px] bg-taupe-dark inline-block"></span>
+                    Exklusives Wimpern- &amp; Browstudio in Immenhausen
+                </p>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium text-charcoal leading-[1.12] mb-6">
+                    Natürliche Schönheit.<br>
+                    <span class="italic font-normal text-taupe-dark">Perfekter Augenaufschlag.</span>
+                </h1>
+                <p class="text-base sm:text-lg text-charcoal-light font-light leading-relaxed mb-9 max-w-xl">
+                    Erleben Sie präzises Wimpernlifting, federleichte Wimpernverlängerungen und typgerechtes Brow Styling in entspannter Boutique-Atmosphäre.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="openBookingModal()" class="bg-charcoal text-cream px-8 py-3.5 rounded-full text-sm font-medium tracking-wide hover:bg-taupe-dark transition-all duration-300 shadow-md hover:shadow-lg text-center">
+                        Termin anfragen
+                    </button>
+                    <a href="#preise" class="bg-cream/90 border border-charcoal/25 text-charcoal px-8 py-3.5 rounded-full text-sm font-medium tracking-wide hover:bg-sand hover:border-charcoal/40 transition-all duration-300 text-center">
+                        Preise ansehen
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. LEISTUNGEN / SERVICES ==================== -->
+    <section id="leistungen" class="py-20 sm:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <p class="text-xs uppercase tracking-[0.25em] text-taupe-dark mb-3">Unsere Behandlungen</p>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-charcoal mb-4">Leistungen für Ihren Blick</h2>
+                <p class="text-charcoal-light font-light leading-relaxed">
+                    Jede Behandlung beginnt mit einer persönlichen Typberatung, um Schwung, Länge und Form perfekt auf Ihre Augenpartie abzustimmen.
+                </p>
+            </div>
+
+            <!-- 3 Service Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1: Lash Lifting -->
+                <article class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-sand group flex flex-col">
+                    <div class="relative h-64 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1583001931096-959e9a1a6223?auto=format&fit=crop&w=900&q=80" 
+                            onerror="this.src='https://placehold.co/900x600/E8DFD5/4A443F?text=Lash+Lifting'"
+                            alt="Wimpernlifting inkl. Färben und Keratin-Pflege" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        >
+                        <span class="absolute top-4 left-4 bg-cream/90 backdrop-blur-sm text-charcoal text-xs px-3 py-1 rounded-full font-medium">
+                            Bestseller
+                        </span>
+                    </div>
+                    <div class="p-7 flex flex-col flex-grow">
+                        <h3 class="font-serif text-2xl text-charcoal mb-3">Wimpernlifting (Lash Lifting)</h3>
+                        <p class="text-sm text-charcoal-light font-light leading-relaxed mb-6 flex-grow">
+                            Sanfte Dauerwelle für Ihre Naturwimpern – für einen wachen, offenen Blick ganz ohne Mascara. Inklusive tiefenschwarzem Färben und nährender Keratin-Pflege für bis zu 6–8 Wochen Halt.
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-sand">
+                            <span class="text-sm text-taupe-dark font-medium">ab 49 €</span>
+                            <button onclick="openBookingModal('Lash Lifting Deluxe (65 €)')" class="text-sm font-medium text-charcoal hover:text-taupe-dark inline-flex items-center gap-1 transition-colors">
+                                Termin wählen <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Service 2: Wimpernverlängerung -->
+                <article class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-sand group flex flex-col">
+                    <div class="relative h-64 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=80" 
+                            onerror="this.src='https://placehold.co/900x600/E8DFD5/4A443F?text=Wimpernverlaengerung'"
+                            alt="Wimpernverlängerung 1:1 und Volumentechnik" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        >
+                    </div>
+                    <div class="p-7 flex flex-col flex-grow">
+                        <h3 class="font-serif text-2xl text-charcoal mb-3">Wimpernverlängerung</h3>
+                        <p class="text-sm text-charcoal-light font-light leading-relaxed mb-6 flex-grow">
+                            Ob natürliche <strong>1:1 Technik</strong> (eine Extension pro Naturwimper) oder ausdrucksstarke <strong>Volumentechnik</strong> mit handgefertigten Fächern: federleichter Tragekomfort und maximale Haltbarkeit.
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-sand">
+                            <span class="text-sm text-taupe-dark font-medium">ab 95 €</span>
+                            <button onclick="openBookingModal('Wimpernverlängerung 1:1 Neuanlage (95 €)')" class="text-sm font-medium text-charcoal hover:text-taupe-dark inline-flex items-center gap-1 transition-colors">
+                                Termin wählen <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Service 3: Brow Lifting -->
+                <article class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-sand group flex flex-col">
+                    <div class="relative h-64 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80" 
+                            onerror="this.src='https://placehold.co/900x600/E8DFD5/4A443F?text=Brow+Lifting'"
+                            alt="Brow Lifting und Augenbrauen-Styling" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        >
+                    </div>
+                    <div class="p-7 flex flex-col flex-grow">
+                        <h3 class="font-serif text-2xl text-charcoal mb-3">Brow Lifting &amp; Styling</h3>
+                        <p class="text-sm text-charcoal-light font-light leading-relaxed mb-6 flex-grow">
+                            Lücken werden optisch ausgeglichen und widerspenstige Härchen in eine volle, symmetrische Form gebracht. Inklusive exaktem Vermessen, Färben und sanftem Zupfen.
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-sand">
+                            <span class="text-sm text-taupe-dark font-medium">ab 55 €</span>
+                            <button onclick="openBookingModal('Brow Lifting inkl. Färben & Zupfen (55 €)')" class="text-sm font-medium text-charcoal hover:text-taupe-dark inline-flex items-center gap-1 transition-colors">
+                                Termin wählen <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. PREISLISTE ==================== -->
+    <section id="preise" class="py-20 sm:py-28 bg-sand/60">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <p class="text-xs uppercase tracking-[0.25em] text-taupe-dark mb-3">Transparent &amp; Fair</p>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-charcoal mb-4">Preisliste</h2>
+                <p class="text-charcoal-light font-light text-sm sm:text-base">
+                    Alle Preise sind Beispielpreise inkl. gesetzl. MwSt. sowie individueller Beratung und Pflegehinweisen für zuhause.
+                </p>
+            </div>
+
+            <!-- Strukturierte Preiskarte -->
+            <div class="bg-cream rounded-3xl p-6 sm:p-10 lg:p-12 shadow-sm border border-nude/50 space-y-10">
+                
+                <!-- Kategorie 1: Lifting & Brows -->
+                <div>
+                    <h3 class="font-serif text-2xl text-charcoal pb-3 mb-4 border-b border-nude/60 flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-taupe-dark"></i>
+                        Lash &amp; Brow Lifting
+                    </h3>
+                    <div class="divide-y divide-sand">
+                        <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
+                            <div>
+                                <p class="font-medium text-charcoal group-hover:text-taupe-dark transition-colors">Lash Lifting Classic</p>
+                                <p class="text-xs sm:text-sm text-charcoal-light font-light">Wimpernlifting für natürlichen Schwung &bull; ca. 45 Min.</p>
+                            </div>
+                            <span class="font-serif text-2xl text-charcoal font-medium shrink-0">49 €</span>
+                        </div>
+                        <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
+                            <div>
+                                <p class="font-medium text-charcoal group-hover:text-taupe-dark transition-colors">
+                                    Lash Lifting Deluxe <span class="ml-2 text-[11px] bg-sand text-taupe-dark px-2 py-0.5 rounded-full uppercase tracking-wider">Beliebt</span>
+                                </p>
+                                <p class="text-xs sm:text-sm text-charcoal-light font-light">Inkl. Färben &amp; intensiver Keratin-Pflege &bull; ca. 60 Min.</p>
+                            </div>
+                            <span class="font-serif text-2xl text-charcoal font-medium shrink-0">65 €</span>
+                        </div>
+                        <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
+                            <div>
+                                <p class="font-medium text-charcoal group-hover:text-taupe-dark transition-colors">Brow Lifting inkl. Färben &amp; Zupfen</p>
+                                <p class="text-xs sm:text-sm text-charcoal-light font-light">Formgebung, Fixierung, Farbe &amp; Pflege &bull; ca. 45 Min.</p>
+                            </div>
+                            <span class="font-serif text-2xl text-charcoal font-medium shrink-0">55 €</span>
+                        </div>
+                        <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
+                            <div>
+                                <p class="font-medium text-charcoal group-hover:text-taupe-dark transition-colors">Kombi-Paket Lash &amp; Brow Lifting</p>
+                                <p class="text-xs sm:text-sm text-charcoal-light font-light">Beide Deluxe-Behandlungen im Vorteilspaket &bull; ca. 90 Min.</p>
+                            </div>
+                            <span class="font-serif text-2xl text-charcoal font-medium shrink-0">99 €</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kategorie 2: Wimpernverlängerung -->
+                <div>
+                    <h3 class="font-serif text-2xl text-charcoal pb-3 mb-4 border-b border-nude/60 flex items-center gap-2">
+                        <i data-lucide="feather" class="w-5 h-5 text-taupe-dark"></i>
+                        Wimpernverlängerung
+                    </h3>
+                    <div class="divide-y divide-sand">
+                        <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
+                            <div>
+                                <p class="font-medium text-charcoal group-hover:text-taupe-dark transition-colors">Wimpernverlängerung 1:1 Neuanlage</p>
+                                <p class="text-xs sm:text-sm text-charcoal-light font-light">Natürlicher Mascara-Look &bull; ca. 90 Min.</p>
+                            </div>
+                            <span class="font-serif text-2xl text-charcoal font-medium shrink-0">95 €</span>
+                        </div>
+                        <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
+                            <div>
+                                <p class="font-medium text-charcoal group-hover:text-taupe-dark transition-colors">Wimpernverlängerung 1:1 Auffüllen</p>
+                                <p class="text-xs sm:text-sm text-charcoal-light font-light">Refill bis 3 Wochen nach Neuanlage &bull; ca. 60 Min.</p>
+                            </div>
+                            <span class="font-serif text-2xl text-charcoal font-medium shrink-0">55 €</span>
+                        </div>
+                        <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
+                            <div>
+                                <p class="font-medium text-charcoal group-hover:text-taupe-dark transition-colors">Volumentechnik Neuanlage</p>
+                                <p class="text-xs sm:text-sm text-charcoal-light font-light">Fülle &amp; Ausdruck mit federleichten Fächern &bull; ca. 120 Min.</p>
+                            </div>
+                            <span class="font-serif text-2xl text-charcoal font-medium shrink-0">120 €</span>
+                        </div>
+                        <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
+                            <div>
+                                <p class="font-medium text-charcoal group-hover:text-taupe-dark transition-colors">Volumentechnik Auffüllen</p>
+                                <p class="text-xs sm:text-sm text-charcoal-light font-light">Refill bis 3 Wochen nach Neuanlage &bull; ca. 75 Min.</p>
+                            </div>
+                            <span class="font-serif text-2xl text-charcoal font-medium shrink-0">68 €</span>
+                        </div>
+                        <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
+                            <div>
+                                <p class="font-medium text-charcoal group-hover:text-taupe-dark transition-colors">Entfernen von Fremdwimpern</p>
+                                <p class="text-xs sm:text-sm text-charcoal-light font-light">Schonendes Ablösen mit Cream-Remover &bull; ca. 30 Min.</p>
+                            </div>
+                            <span class="font-serif text-2xl text-charcoal font-medium shrink-0">20 €</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA innerhalb der Preisliste -->
+                <div class="pt-4 text-center">
+                    <button onclick="openBookingModal()" class="bg-charcoal text-cream px-8 py-3.5 rounded-full text-sm font-medium tracking-wide hover:bg-taupe-dark transition-all duration-300 shadow-sm">
+                        Wunschtermin reservieren
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. GALERIE / INSPIRATION ==================== -->
+    <section id="galerie" class="py-20 sm:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <p class="text-xs uppercase tracking-[0.25em] text-taupe-dark mb-3">Impressionen</p>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-charcoal mb-4">Galerie &amp; Studio-Atmosphäre</h2>
+                <p class="text-charcoal-light font-light">
+                    Ein kleiner Einblick in unsere Arbeiten und unseren Ruhepol im Alltag. Klicken Sie auf ein Bild für die Großansicht.
+                </p>
+            </div>
+
+            <!-- Responsive Image Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+                <div class="group relative aspect-square rounded-2xl overflow-hidden cursor-pointer shadow-sm" onclick="openLightbox(this.querySelector('img').src, 'Lash Lifting Deluxe – natürlicher Schwung')">
+                    <img src="https://images.unsplash.com/photo-1583001931096-959e9a1a6223?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x800/E8DFD5/4A443F?text=Lash+Look+1'" alt="Lash Lifting Deluxe Ergebnis" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/30 transition-colors flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="w-7 h-7 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </div>
+                </div>
+                <div class="group relative aspect-square rounded-2xl overflow-hidden cursor-pointer shadow-sm" onclick="openLightbox(this.querySelector('img').src, 'Entspannte Behandlungsatmosphäre')">
+                    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x800/E8DFD5/4A443F?text=Studio+Atmosphere'" alt="Minimalistisches Beauty-Studio" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/30 transition-colors flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="w-7 h-7 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </div>
+                </div>
+                <div class="group relative aspect-square rounded-2xl overflow-hidden cursor-pointer shadow-sm" onclick="openLightbox(this.querySelector('img').src, 'Brow Lifting & präzises Styling')">
+                    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x800/E8DFD5/4A443F?text=Brow+Styling'" alt="Perfekt geformte Augenbrauen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/30 transition-colors flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="w-7 h-7 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </div>
+                </div>
+                <div class="group relative aspect-square rounded-2xl overflow-hidden cursor-pointer shadow-sm" onclick="openLightbox(this.querySelector('img').src, 'Hochwertige Pflegeprodukte')">
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x800/E8DFD5/4A443F?text=Beauty+Products'" alt="Ausgewählte Kosmetik und Pflege" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/30 transition-colors flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="w-7 h-7 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </div>
+                </div>
+                <div class="group relative aspect-square rounded-2xl overflow-hidden cursor-pointer shadow-sm" onclick="openLightbox(this.querySelector('img').src, 'Wimpernverlängerung 1:1 Technik')">
+                    <img src="https://images.unsplash.com/photo-1487412912498-0447578fcca8?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x800/E8DFD5/4A443F?text=Lash+Extensions'" alt="Detailaufnahme natürlicher Wimpern" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/30 transition-colors flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="w-7 h-7 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </div>
+                </div>
+                <div class="group relative aspect-square rounded-2xl overflow-hidden cursor-pointer shadow-sm" onclick="openLightbox(this.querySelector('img').src, 'Ruhiger Empfangsbereich')">
+                    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x800/E8DFD5/4A443F?text=Relax+Zone'" alt="Entspannung im Lash Atelier" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/30 transition-colors flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="w-7 h-7 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. ÜBER UNS / WARUM WIR ==================== -->
+    <section id="ueber-uns" class="py-20 sm:py-28 bg-sand/50">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Bild -->
+                <div class="relative">
+                    <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-lg">
+                        <img 
+                            src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1000&q=80" 
+                            onerror="this.src='https://placehold.co/800x1000/E8DFD5/4A443F?text=Ueber+Uns'"
+                            alt="Entspannte Behandlung im Lash Atelier" 
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <div class="hidden sm:block absolute -bottom-6 -right-6 bg-cream p-6 rounded-2xl shadow-md border border-nude/50 max-w-xs">
+                        <p class="font-serif italic text-xl text-charcoal mb-1">„Zeit für dich selbst ist die schönste Pflege.“</p>
+                        <p class="text-xs uppercase tracking-widest text-taupe-dark">— Patrycja Kowalska, Inhaberin</p>
+                    </div>
+                </div>
+
+                <!-- Text & Vorteile -->
+                <div>
+                    <p class="text-xs uppercase tracking-[0.25em] text-taupe-dark mb-3">Über uns</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-charcoal mb-6">
+                        Präzision trifft auf Ruhe &amp; Ästhetik
+                    </h2>
+                    <p class="text-charcoal-light font-light leading-relaxed mb-8">
+                        Im <strong>Lash Atelier</strong> in Immenhausen verbindet Inhaberin <strong>Patrycja Kowalska</strong> handwerkliche Perfektion mit höchsten Hygienestandards. Statt Fließbandarbeit nehmen wir uns für jede Kundin ausgiebig Zeit, um ein Ergebnis zu schaffen, das Ihre natürliche Schönheit unterstreicht – ganz ohne überladen zu wirken.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="bg-cream p-5 rounded-2xl border border-nude/40">
+                            <i data-lucide="award" class="w-6 h-6 text-taupe-dark mb-3"></i>
+                            <h3 class="font-serif text-xl text-charcoal mb-1">Zertifizierte Stylisten</h3>
+                            <p class="text-xs text-charcoal-light font-light leading-relaxed">Langjährige Erfahrung und regelmäßige Weiterbildungen in den neuesten Techniken.</p>
+                        </div>
+                        <div class="bg-cream p-5 rounded-2xl border border-nude/40">
+                            <i data-lucide="leaf" class="w-6 h-6 text-taupe-dark mb-3"></i>
+                            <h3 class="font-serif text-xl text-charcoal mb-1">Hautschonende Produkte</h3>
+                            <p class="text-xs text-charcoal-light font-light leading-relaxed">Dermatologisch getestete, sanfte Lotionen und latexfreie Kleber für empfindliche Augen.</p>
+                        </div>
+                        <div class="bg-cream p-5 rounded-2xl border border-nude/40">
+                            <i data-lucide="shield-check" class="w-6 h-6 text-taupe-dark mb-3"></i>
+                            <h3 class="font-serif text-xl text-charcoal mb-1">Höchste Hygiene</h3>
+                            <p class="text-xs text-charcoal-light font-light leading-relaxed">Strenge Desinfektions- und Einweg-Standards bei jeder einzelnen Behandlung.</p>
+                        </div>
+                        <div class="bg-cream p-5 rounded-2xl border border-nude/40">
+                            <i data-lucide="heart" class="w-6 h-6 text-taupe-dark mb-3"></i>
+                            <h3 class="font-serif text-xl text-charcoal mb-1">Entspannte Atmosphäre</h3>
+                            <p class="text-xs text-charcoal-light font-light leading-relaxed">Ergonomische Liegen, leise Musik und eine kurze Auszeit vom Alltag.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. FOOTER / KONTAKT ==================== -->
+    <footer id="kontakt" class="bg-charcoal text-cream pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-cream/15">
+                <!-- Brand -->
+                <div>
+                    <h3 class="font-serif text-3xl text-cream mb-4">Lash Atelier</h3>
+                    <p class="text-sm text-cream/70 font-light leading-relaxed mb-5">
+                        Ihr minimalistisches Studio für Wimpernlifting, Wimpernverlängerung und Brow Styling.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-cream/10 flex items-center justify-center hover:bg-taupe-dark transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full bg-cream/10 flex items-center justify-center hover:bg-taupe-dark transition-colors">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" aria-label="E-Mail" class="w-9 h-9 rounded-full bg-cream/10 flex items-center justify-center hover:bg-taupe-dark transition-colors">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Adresse & Kontakt -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-nude mb-4 font-medium">Kontakt</h4>
+                    <ul class="space-y-2.5 text-sm text-cream/80 font-light">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="user" class="w-4 h-4 text-nude shrink-0 mt-0.5"></i>
+                            <span>Inhaberin: Patrycja Kowalska</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-nude shrink-0 mt-0.5"></i>
+                            <span>Musterstraße 12<br>34376 Immenhausen</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-nude shrink-0"></i>
+                            <a href="tel:+491234567890" class="hover:text-white transition-colors">+49 (0) 123 456 7890</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-nude shrink-0"></i>
+                            <a href="mailto:hallo@lash-atelier-beispiel.de" class="hover:text-white transition-colors">hallo@lash-atelier-beispiel.de</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Öffnungszeiten -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-nude mb-4 font-medium">Öffnungszeiten</h4>
+                    <p class="text-sm text-cream/80 font-light leading-relaxed">
+                        Individuell nach Absprache
+                    </p>
+                </div>
+
+                <!-- Termin Button -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-nude mb-4 font-medium">Termin vereinbaren</h4>
+                    <p class="text-sm text-cream/70 font-light mb-4">
+                        Sichern Sie sich jetzt Ihren Wunschtermin bequem online.
+                    </p>
+                    <button onclick="openBookingModal()" class="w-full bg-cream text-charcoal px-6 py-3 rounded-full text-sm font-medium hover:bg-nude transition-colors">
+                        Jetzt Termin buchen
+                    </button>
+                </div>
+            </div>
+
+            <!-- Copyright & Legal -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/50">
+                <p>&copy; 2026 Lash Atelier &bull; Inh. Patrycja Kowalska, Immenhausen. (Beispiel-Website)</p>
+                <div class="flex space-x-6">
+                    <a href="#impressum" onclick="event.preventDefault(); showInfoToast('Impressum (Beispiel): Lash Atelier, Inh. Patrycja Kowalska, Musterstraße 12, 34376 Immenhausen.');" class="hover:text-cream transition-colors">Impressum</a>
+                    <a href="#datenschutz" onclick="event.preventDefault(); showInfoToast('Hinweis: Dies ist ein Platzhalter-Link für den Datenschutz.');" class="hover:text-cream transition-colors">Datenschutz</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== TERMINBUCHUNGS-MODAL ==================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-sm">
+        <div class="bg-cream rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-nude/60 relative">
+            <!-- Close Button -->
+            <button onclick="closeBookingModal()" aria-label="Schließen" class="absolute top-5 right-5 p-2 rounded-full text-charcoal-light hover:bg-sand hover:text-charcoal transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Formular-Ansicht -->
+            <div id="booking-form-view">
+                <p class="text-xs uppercase tracking-[0.2em] text-taupe-dark mb-1">Online-Anfrage</p>
+                <h3 class="font-serif text-3xl text-charcoal mb-2">Termin buchen</h3>
+                <p class="text-sm text-charcoal-light font-light mb-6">
+                    Wählen Sie Ihre Wunschbehandlung und Ihren Wunschtermin. Wir bestätigen Ihre Anfrage schnellstmöglich.
+                </p>
+
+                <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
+                    <div>
+                        <label for="name" class="block text-xs uppercase tracking-wider text-charcoal-light mb-1.5">Vor- &amp; Nachname *</label>
+                        <input type="text" id="name" required placeholder="z. B. Laura Müller" class="w-full px-4 py-2.5 rounded-xl bg-white border border-nude/70 focus:outline-none focus:border-taupe-dark text-sm text-charcoal">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="email" class="block text-xs uppercase tracking-wider text-charcoal-light mb-1.5">E-Mail *</label>
+                            <input type="email" id="email" required placeholder="name@beispiel.de" class="w-full px-4 py-2.5 rounded-xl bg-white border border-nude/70 focus:outline-none focus:border-taupe-dark text-sm text-charcoal">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-xs uppercase tracking-wider text-charcoal-light mb-1.5">Telefon *</label>
+                            <input type="tel" id="phone" required placeholder="0176 12345678" class="w-full px-4 py-2.5 rounded-xl bg-white border border-nude/70 focus:outline-none focus:border-taupe-dark text-sm text-charcoal">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="service" class="block text-xs uppercase tracking-wider text-charcoal-light mb-1.5">Gewünschte Leistung *</label>
+                        <select id="service" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-nude/70 focus:outline-none focus:border-taupe-dark text-sm text-charcoal">
+                            <option value="Lash Lifting Classic (49 €)">Lash Lifting Classic – 49 €</option>
+                            <option value="Lash Lifting Deluxe (65 €)" selected>Lash Lifting Deluxe (inkl. Färben &amp; Keratin) – 65 €</option>
+                            <option value="Wimpernverlängerung 1:1 Neuanlage (95 €)">Wimpernverlängerung 1:1 Neuanlage – 95 €</option>
+                            <option value="Wimpernverlängerung 1:1 Auffüllen (55 €)">Wimpernverlängerung 1:1 Auffüllen – 55 €</option>
+                            <option value="Volumentechnik Neuanlage (120 €)">Volumentechnik Neuanlage – 120 €</option>
+                            <option value="Volumentechnik Auffüllen (68 €)">Volumentechnik Auffüllen – 68 €</option>
+                            <option value="Brow Lifting inkl. Färben & Zupfen (55 €)">Brow Lifting inkl. Färben &amp; Zupfen – 55 €</option>
+                            <option value="Kombi-Paket Lash & Brow Lifting (99 €)">Kombi-Paket Lash &amp; Brow Lifting – 99 €</option>
+                            <option value="Entfernen von Fremdwimpern (20 €)">Entfernen von Fremdwimpern – 20 €</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="date" class="block text-xs uppercase tracking-wider text-charcoal-light mb-1.5">Wunschdatum *</label>
+                            <input type="date" id="date" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-nude/70 focus:outline-none focus:border-taupe-dark text-sm text-charcoal">
+                        </div>
+                        <div>
+                            <label for="time" class="block text-xs uppercase tracking-wider text-charcoal-light mb-1.5">Wunschuhrzeit *</label>
+                            <input type="time" id="time" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-nude/70 focus:outline-none focus:border-taupe-dark text-sm text-charcoal">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full mt-2 bg-charcoal text-cream py-3.5 rounded-full text-sm font-medium tracking-wide hover:bg-taupe-dark transition-colors shadow-sm">
+                        Termin unverbindlich anfragen
+                    </button>
+                </form>
+            </div>
+
+            <!-- Erfolgs-Ansicht -->
+            <div id="booking-success-view" class="hidden text-center py-8">
+                <div class="w-16 h-16 bg-sand rounded-full flex items-center justify-center mx-auto mb-5 text-taupe-dark">
+                    <i data-lucide="check" class="w-8 h-8"></i>
+                </div>
+                <h3 class="font-serif text-3xl text-charcoal mb-3">Vielen Dank!</h3>
+                <p id="booking-summary-text" class="text-sm text-charcoal-light font-light leading-relaxed mb-7">
+                    Ihre Terminanfrage wurde erfolgreich übermittelt. (Demo-Modus: Es wurden keine echten Daten versendet.)
+                </p>
+                <button onclick="closeBookingModal()" class="bg-charcoal text-cream px-8 py-3 rounded-full text-sm font-medium hover:bg-taupe-dark transition-colors">
+                    Zurück zur Website
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== LIGHTBOX MODAL ==================== -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/90 backdrop-blur-sm" onclick="closeLightbox()">
+        <button onclick="closeLightbox()" aria-label="Lightbox schließen" class="absolute top-5 right-5 text-cream/80 hover:text-white p-2">
+            <i data-lucide="x" class="w-7 h-7"></i>
+        </button>
+        <div class="max-w-4xl w-full text-center" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Großansicht" class="max-h-[80vh] w-auto mx-auto rounded-2xl shadow-2xl">
+            <p id="lightbox-caption" class="text-cream/80 text-sm font-light mt-4"></p>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="info-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-charcoal text-cream text-sm px-6 py-3 rounded-full shadow-xl border border-cream/15"></div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Lucide Icons initialisieren
+        lucide.createIcons();
+
+        // Sticky Navbar Scroll-Effekt
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Mobiles Menü steuern
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Mindestdatum für Terminbuchung auf heute setzen
+        const dateInput = document.getElementById('date');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.min = today;
+        }
+
+        // Terminbuchungs-Modal öffnen & schließen
+        const bookingModal = document.getElementById('booking-modal');
+        const formView = document.getElementById('booking-form-view');
+        const successView = document.getElementById('booking-success-view');
+        const serviceSelect = document.getElementById('service');
+
+        function openBookingModal(preselectedService) {
+            formView.classList.remove('hidden');
+            successView.classList.add('hidden');
+            if (preselectedService) {
+                serviceSelect.value = preselectedService;
+            }
+            bookingModal.classList.remove('hidden');
+            bookingModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookingModal() {
+            bookingModal.classList.add('hidden');
+            bookingModal.classList.remove('flex');
+            document.body.style.overflow = '';
+            document.getElementById('booking-form').reset();
+        }
+
+        // Klick außerhalb des Modals schließt es
+        bookingModal.addEventListener('click', (e) => {
+            if (e.target === bookingModal) closeBookingModal();
+        });
+
+        // Formular absenden (Demo-Bestätigung ohne Backend)
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const service = document.getElementById('service').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+
+            const summary = document.getElementById('booking-summary-text');
+            summary.innerHTML = `Vielen Dank, <strong>${name}</strong>!<br>Ihre Anfrage für <strong>${service}</strong> am <strong>${date}</strong> um <strong>${time} Uhr</strong> ist eingegangen.<br><span class="text-xs text-taupe-dark mt-2 block">(Demo-Modus: Es wurden keine echten Daten versendet.)</span>`;
+
+            formView.classList.add('hidden');
+            successView.classList.remove('hidden');
+        }
+
+        // Lightbox öffnen & schließen
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+
+        function openLightbox(src, caption) {
+            lightboxImg.src = src;
+            lightboxCaption.textContent = caption || '';
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Info-Toast für Platzhalter-Links
+        let toastTimeout;
+        function showInfoToast(message) {
+            const toast = document.getElementById('info-toast');
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        // Escape-Taste schließt Modals
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeBookingModal();
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
