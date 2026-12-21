@@ -82,6 +82,7 @@
                     <a href="#leistungen" class="hover:text-charcoal transition-colors">Leistungen</a>
                     <a href="#preise" class="hover:text-charcoal transition-colors">Preise</a>
                     <a href="#galerie" class="hover:text-charcoal transition-colors">Galerie</a>
+                    <a href="#bewertungen" class="hover:text-charcoal transition-colors">Bewertungen</a>
                     <a href="#ueber-uns" class="hover:text-charcoal transition-colors">Über uns</a>
                     <a href="#kontakt" class="hover:text-charcoal transition-colors">Kontakt</a>
                     <button onclick="openBookingModal()" class="bg-charcoal text-cream px-5 py-2.5 rounded-full text-sm font-medium hover:bg-taupe-dark transition-all duration-300 shadow-sm hover:shadow-md">
@@ -101,6 +102,7 @@
             <a href="#leistungen" class="block py-2 text-charcoal-light hover:text-charcoal border-b border-sand" onclick="closeMobileMenu()">Leistungen</a>
             <a href="#preise" class="block py-2 text-charcoal-light hover:text-charcoal border-b border-sand" onclick="closeMobileMenu()">Preise</a>
             <a href="#galerie" class="block py-2 text-charcoal-light hover:text-charcoal border-b border-sand" onclick="closeMobileMenu()">Galerie</a>
+            <a href="#bewertungen" class="block py-2 text-charcoal-light hover:text-charcoal border-b border-sand" onclick="closeMobileMenu()">Bewertungen</a>
             <a href="#ueber-uns" class="block py-2 text-charcoal-light hover:text-charcoal border-b border-sand" onclick="closeMobileMenu()">Über uns</a>
             <a href="#kontakt" class="block py-2 text-charcoal-light hover:text-charcoal border-b border-sand" onclick="closeMobileMenu()">Kontakt</a>
             <button onclick="closeMobileMenu(); openBookingModal();" class="w-full mt-3 bg-charcoal text-cream px-5 py-3 rounded-full text-sm font-medium hover:bg-taupe-dark transition-colors">
@@ -401,6 +403,124 @@
         </div>
     </section>
 
+    <!-- ==================== 5.5 KUNDENBEWERTUNGEN ==================== -->
+    <section id="bewertungen" class="py-20 sm:py-28 bg-sand/40 border-y border-nude/40">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <p class="text-xs uppercase tracking-[0.25em] text-taupe-dark mb-3">Kundenstimmen</p>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-charcoal mb-4">Was unsere Kundinnen sagen</h2>
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-cream px-5 py-2.5 rounded-full border border-nude/60 shadow-sm mt-2">
+                    <div class="flex items-center gap-0.5 text-amber-600/85" aria-label="5 von 5 Sternen">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <span class="text-sm font-medium text-charcoal">5,0 / 5,0 Sterne</span>
+                    <span class="text-nude">&bull;</span>
+                    <span class="text-xs sm:text-sm text-charcoal-light font-light">Über 120 zufriedene Kundinnen in Immenhausen &amp; Umgebung</span>
+                </div>
+            </div>
+
+            <!-- 4 Bewertungskarten -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Bewertung 1 -->
+                <article class="bg-cream rounded-3xl p-7 border border-nude/50 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-0.5 text-amber-600/85 mb-4" aria-label="5 von 5 Sternen">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-sm text-charcoal-light font-light leading-relaxed italic mb-6">
+                            „Ich bin absolut begeistert von meinem Lash Lifting! Meine Wimpern haben endlich einen wunderschönen Schwung, ganz ohne Wimpernzange. Bei Patrycja fühlt man sich sofort wohl und gut aufgehoben.“
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-sand flex items-end justify-between gap-2">
+                        <div>
+                            <p class="font-serif text-lg font-medium text-charcoal leading-tight">Lena M.</p>
+                            <p class="text-xs text-taupe-dark mt-0.5">Lash Lifting Deluxe</p>
+                        </div>
+                        <span class="text-[11px] text-charcoal-light/70">vor 2 Wochen</span>
+                    </div>
+                </article>
+
+                <!-- Bewertung 2 -->
+                <article class="bg-cream rounded-3xl p-7 border border-nude/50 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-0.5 text-amber-600/85 mb-4" aria-label="5 von 5 Sternen">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-sm text-charcoal-light font-light leading-relaxed italic mb-6">
+                            „So eine liebevolle und präzise Arbeit. Die 1:1 Wimpernverlängerung sieht total natürlich aus und hält super lange. Das Studio ist eine richtige kleine Wohlfühloase in Immenhausen.“
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-sand flex items-end justify-between gap-2">
+                        <div>
+                            <p class="font-serif text-lg font-medium text-charcoal leading-tight">Sarah K.</p>
+                            <p class="text-xs text-taupe-dark mt-0.5">1:1 Technik</p>
+                        </div>
+                        <span class="text-[11px] text-charcoal-light/70">vor 1 Monat</span>
+                    </div>
+                </article>
+
+                <!-- Bewertung 3 -->
+                <article class="bg-cream rounded-3xl p-7 border border-nude/50 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-0.5 text-amber-600/85 mb-4" aria-label="5 von 5 Sternen">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-sm text-charcoal-light font-light leading-relaxed italic mb-6">
+                            „Endlich habe ich jemanden gefunden, der meine Augenbrauen perfekt in Form bringt! Das Kombi-Paket aus Lash &amp; Brow Lifting spart mir morgens so viel Zeit. Klare Empfehlung!“
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-sand flex items-end justify-between gap-2">
+                        <div>
+                            <p class="font-serif text-lg font-medium text-charcoal leading-tight">Alina R.</p>
+                            <p class="text-xs text-taupe-dark mt-0.5">Brow &amp; Lash Lifting</p>
+                        </div>
+                        <span class="text-[11px] text-charcoal-light/70">vor 1 Monat</span>
+                    </div>
+                </article>
+
+                <!-- Bewertung 4 -->
+                <article class="bg-cream rounded-3xl p-7 border border-nude/50 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-0.5 text-amber-600/85 mb-4" aria-label="5 von 5 Sternen">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-sm text-charcoal-light font-light leading-relaxed italic mb-6">
+                            „Sehr hygienisch, entspannte Musik und ein fantastisches Ergebnis. Meine Volume Lashes sind federleicht und überhaupt nicht unangenehm. Ich komme definitiv immer wieder gerne her!“
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-sand flex items-end justify-between gap-2">
+                        <div>
+                            <p class="font-serif text-lg font-medium text-charcoal leading-tight">Julia W.</p>
+                            <p class="text-xs text-taupe-dark mt-0.5">Volumentechnik</p>
+                        </div>
+                        <span class="text-[11px] text-charcoal-light/70">vor 2 Monaten</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
     <!-- ==================== 6. ÜBER UNS / WARUM WIR ==================== -->
     <section id="ueber-uns" class="py-20 sm:py-28 bg-sand/50">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
@@ -452,6 +572,63 @@
                             <h3 class="font-serif text-xl text-charcoal mb-1">Entspannte Atmosphäre</h3>
                             <p class="text-xs text-charcoal-light font-light leading-relaxed">Ergonomische Liegen, leise Musik und eine kurze Auszeit vom Alltag.</p>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6.5 PARTNERSTUDIO: BEAUTY BY GOSIA ==================== -->
+    <section id="partnerstudio" class="py-20 sm:py-24 bg-cream border-t border-nude/40">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="bg-sand/40 rounded-3xl overflow-hidden border border-nude/60 shadow-sm hover:shadow-md transition-shadow">
+                <div class="grid grid-cols-1 md:grid-cols-2 items-center">
+                    <!-- Bild -->
+                    <div class="relative h-72 sm:h-80 md:h-full min-h-[340px] overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1000&q=80" 
+                            onerror="this.src='https://placehold.co/900x700/E8DFD5/4A443F?text=Beauty+by+Gosia'"
+                            alt="Gepflegte Nägel und Maniküre im Partnerstudio Beauty by Gosia" 
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                        >
+                        <span class="absolute top-5 left-5 bg-cream/90 backdrop-blur-sm text-charcoal text-[11px] uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full font-medium shadow-sm">
+                            Unsere Empfehlung
+                        </span>
+                    </div>
+
+                    <!-- Text & CTA -->
+                    <div class="p-8 sm:p-12 lg:p-14">
+                        <p class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-taupe-dark font-medium mb-3">
+                            <span class="w-6 h-[1px] bg-taupe-dark inline-block"></span>
+                            Unser Partnerstudio
+                        </p>
+                        <h2 class="font-serif text-3xl sm:text-4xl text-charcoal mb-4 leading-tight">
+                            Beauty by Gosia – Perfekte Nägel
+                        </h2>
+                        <p class="text-sm sm:text-base text-charcoal-light font-light leading-relaxed mb-6">
+                            Die ideale Ergänzung zu Ihrem frischen Wimpern-Look: In unserem Partnernagelstudio <strong>Beauty by Gosia</strong> erwarten Sie professionelle Maniküre, langlebige Gelnägel, glänzender Shellac und individuelles Nageldesign – mit viel Liebe zum Detail und höchsten Hygienestandards.
+                        </p>
+                        <ul class="space-y-2 mb-8 text-sm text-charcoal-light font-light">
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-taupe-dark shrink-0"></i>
+                                <span>Klassische &amp; russische Maniküre</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-taupe-dark shrink-0"></i>
+                                <span>Gelnägel, Shellac &amp; Naturnagelverstärkung</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-taupe-dark shrink-0"></i>
+                                <span>Individuelles &amp; minimalistisches Nageldesign</span>
+                            </li>
+                        </ul>
+                        <button 
+                            onclick="showInfoToast('Partnerstudio „Beauty by Gosia“ – Termine & Infos gerne auf Anfrage direkt im Lash Atelier oder telefonisch!')" 
+                            class="inline-flex items-center gap-2 bg-charcoal text-cream px-7 py-3 rounded-full text-sm font-medium tracking-wide hover:bg-taupe-dark transition-all duration-300 shadow-sm hover:shadow-md"
+                        >
+                            Mehr erfahren
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
                     </div>
                 </div>
             </div>
